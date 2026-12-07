@@ -29,30 +29,35 @@ const dailyCalendar: Bloco[] = [
     tipo: "Lazer",
     concluido: false,
   },
+  {
+    id: 3,
+    titulo: "Comer pizza",
+    microAcao: "Comprar a pizza de calabresa",
+    inicioMin: 1240,
+    fimMin: 1300,
+    tipo: "Lazer",
+    concluido: false,
+  },
 ];
 
-/*
-  TODO:
-  1. Criar function blocosSeCruzam(a: Bloco, b: Bloco): boolean
-     -> a.inicioMin < b.fimMin && b.inicioMin < a.fimMin
-  2. Dentro de validaRotina, fazer dois `for` (i = 0; j = i + 1)
-     -> se blocosSeCruzam(blocos[i], blocos[j]), passa = false e break
-  3. Testar com um 3o bloco invadindo o horario do bloco 1 e rodar o bun
+function blocosSeCruzam(a: Bloco, b: Bloco): boolean {
+  return a.inicioMin < b.fimMin && b.inicioMin < a.fimMin;
+}
 
-  RADAR (depois):
-  - Validar bloco.fimMin <= bloco.inicioMin
-  - Funcao sugerirProximoCorte(blocos) se livre < 20%
-*/
-function validaRotina(blocos: Bloco[], inicioSonoMin: number): boolean {
-  let passa = true;
-  
+function rotinaValidada(blocos: Bloco[], inicioSonoMin: number): boolean {
   for (const bloco of blocos) {
     if (bloco.fimMin > inicioSonoMin) {
-      passa = false;
-      break
+      return false;
     }
   }
-  return passa;
+  for (let i = 0; i < blocos.length; i++) {
+    for (let j = i + 1; j < blocos.length; j++) {
+      if (blocosSeCruzam(blocos[i], blocos[j])) {
+        return false;
+      }
+    }
+  }
+  return true;
 }
 function calcularMinutosOcupados(blocos: Bloco[]): number {
   let total = 0;
@@ -69,13 +74,15 @@ function calcularPercentualLivre(
   inicioSonoMin: number,
 ): number {
   let minOcupados = calcularMinutosOcupados(blocos);
-  
+
   const total = inicioSonoMin - inicioDiaMin;
   const livre = total - minOcupados;
   const porcentagemLivre = Math.round((livre / total) * 100);
-  
+
   return porcentagemLivre;
 }
+
+console.log("Rotina válida:", rotinaValidada(dailyCalendar, 1260));
 console.log(calcularPercentualLivre(dailyCalendar, 540, 1260));
 console.log(dailyCalendar[0].titulo);
 console.log(dailyCalendar[0].fimMin - dailyCalendar[0].inicioMin);
