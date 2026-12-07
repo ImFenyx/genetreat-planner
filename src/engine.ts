@@ -31,6 +31,18 @@ const dailyCalendar: Bloco[] = [
   },
 ];
 
+/*
+  TODO:
+  1. Criar function blocosSeCruzam(a: Bloco, b: Bloco): boolean
+     -> a.inicioMin < b.fimMin && b.inicioMin < a.fimMin
+  2. Dentro de validaRotina, fazer dois `for` (i = 0; j = i + 1)
+     -> se blocosSeCruzam(blocos[i], blocos[j]), passa = false e break
+  3. Testar com um 3o bloco invadindo o horario do bloco 1 e rodar o bun
+
+  RADAR (depois):
+  - Validar bloco.fimMin <= bloco.inicioMin
+  - Funcao sugerirProximoCorte(blocos) se livre < 20%
+*/
 function validaRotina(blocos: Bloco[], inicioSonoMin: number): boolean {
   let passa = true;
   
