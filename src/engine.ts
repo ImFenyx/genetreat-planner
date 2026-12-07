@@ -1,6 +1,7 @@
-type TipoBloco = "Main" | "Side" | "Side Opcional" | "Lazer" | "Rápidas";
+export type TipoBloco =
+  "Main" | "SubMain" | "Side" | "Side Opcional" | "Lazer" | "Rápidas";
 
-interface Bloco {
+export interface Bloco {
   id: number;
   titulo: string;
   microAcao: string;
@@ -44,36 +45,33 @@ function blocosSeCruzam(a: Bloco, b: Bloco): boolean {
   return a.inicioMin < b.fimMin && b.inicioMin < a.fimMin;
 }
 
-function rotinaValidada(blocos: Bloco[], inicioSonoMin: number): boolean {
+export function rotinaValidada(
+  blocos: Bloco[],
+  inicioSonoMin: number,
+): boolean {
   for (const bloco of blocos) {
-    if (bloco.fimMin > inicioSonoMin) {
-      return false;
-    }
+    if (bloco.fimMin <= bloco.inicioMin) return false;
+    if (bloco.fimMin > inicioSonoMin) return false;
   }
   for (let i = 0; i < blocos.length; i++) {
     for (let j = i + 1; j < blocos.length; j++) {
-      if (blocosSeCruzam(blocos[i], blocos[j])) {
-        return false;
-      }
+      if (blocosSeCruzam(blocos[i], blocos[j])) return false;
     }
   }
   return true;
 }
-function calcularMinutosOcupados(blocos: Bloco[]): number {
+export function calcularMinutosOcupados(blocos: Bloco[]): number {
   let total = 0;
-
-  for (const bloco of blocos) {
-    total += bloco.fimMin - bloco.inicioMin;
-  }
+  for (const bloco of blocos) total += bloco.fimMin - bloco.inicioMin;
   return total;
 }
 
-function calcularPercentualLivre(
+export function calcularPercentualLivre(
   blocos: Bloco[],
   inicioDiaMin: number,
   inicioSonoMin: number,
 ): number {
-  let minOcupados = calcularMinutosOcupados(blocos);
+  const minOcupados = calcularMinutosOcupados(blocos);
 
   const total = inicioSonoMin - inicioDiaMin;
   const livre = total - minOcupados;
@@ -82,9 +80,38 @@ function calcularPercentualLivre(
   return porcentagemLivre;
 }
 
+export function sugerirProximoCorte(
+  blocos: Bloco[],
+  inicioDiaMin: number,
+  inicioSonoMin: number,
+  margemMinima: number = 20,
+): Bloco | null {
+  const livre = calcularPercentualLivre(blocos, inicioDiaMin, inicioSonoMin)
+  if (livre >= margemMinima) return null;
+
+  const ordemCorte: TipoBloco[] = [
+    "Side Opcional",
+    "Side",
+    "SubMain",
+    "Lazer",
+    "Main",
+  ];
+
+  for (const tipoAlvo of ordemCorte) {
+    for (const bloco of blocos) {
+      if (bloco.tipo === tipoAlvo && !bloco.concluido) return bloco;
+    }
+  }
+  return null;
+}
+
+/*
+const result = sugerirProximoCorte(dailyCalendar, 540, 1260, 85);
+console.log(
+  "Precisa de Corte?:",
+  result ? `Sim, apague ${result.titulo}` : "Não.",
+);
 console.log("Rotina válida:", rotinaValidada(dailyCalendar, 1260));
 console.log(calcularPercentualLivre(dailyCalendar, 540, 1260));
-console.log(dailyCalendar[0].titulo);
-console.log(dailyCalendar[0].fimMin - dailyCalendar[0].inicioMin);
-
 console.log("Total ocupado:", calcularMinutosOcupados(dailyCalendar));
+*/
