@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Planner</title>
+  </head>
+  <body>
+    <div id="app">
+        <p id="status-rotina"></p>
+        <form id="form-bloco" action="">
+            <input type="text" id="titulo" required />
+            <input type="text" id="micro-acao" required />
+            <input type="time" id="inicio" required />
+            <input type="time" id="fim" required />
+            <select id="tipo" required>
+                <option value="Main">Main</option>
+                <option value="SubMain">Submain</option>
+                <option value="Side">Side</option>
+                <option value="Side Opcional">Side Opcional</option>
+                <option value="Lazer">Lazer</option>
+                <option value="Rapidas">Rápidas</option>
+            </select>
+                <button type="submit">Adicionar</button>
+        </form>
+        <ul id="lista-blocos"></ul>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

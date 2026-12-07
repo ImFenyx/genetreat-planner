@@ -11,36 +11,6 @@ export interface Bloco {
   concluido: boolean;
 }
 
-const dailyCalendar: Bloco[] = [
-  {
-    id: 1,
-    titulo: "Estudar TS",
-    microAcao: "Escrever função de somar números",
-    inicioMin: 840,
-    fimMin: 930,
-    tipo: "Main",
-    concluido: false,
-  },
-  {
-    id: 2,
-    titulo: "Platinar Left 4 Dead 2: Fatia 1",
-    microAcao: "Abrir o modo sobrevivência",
-    inicioMin: 960,
-    fimMin: 1020,
-    tipo: "Lazer",
-    concluido: false,
-  },
-  {
-    id: 3,
-    titulo: "Comer pizza",
-    microAcao: "Comprar a pizza de calabresa",
-    inicioMin: 1240,
-    fimMin: 1300,
-    tipo: "Lazer",
-    concluido: false,
-  },
-];
-
 function blocosSeCruzam(a: Bloco, b: Bloco): boolean {
   return a.inicioMin < b.fimMin && b.inicioMin < a.fimMin;
 }
